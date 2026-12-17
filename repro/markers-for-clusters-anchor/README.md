@@ -4,8 +4,8 @@ Deux projets identiques, seule la version de `@maplibre/ngx-maplibre-gl` change 
 
 | Projet | Version | StackBlitz |
 | --- | --- | --- |
-| [`avant-352`](./avant-352) | 22.2.0 (dernière version sans #352) | `https://stackblitz.com/github/MathisPct/ngx-maplibre-gl/tree/<ref>/repro/markers-for-clusters-anchor/avant-352?file=src%2Fdemo.ts` |
-| [`apres-352`](./apres-352) | 22.3.4 (avec #352) | `https://stackblitz.com/github/MathisPct/ngx-maplibre-gl/tree/<ref>/repro/markers-for-clusters-anchor/apres-352?file=src%2Fdemo.ts` |
+| [`avant-352`](./avant-352) | 22.2.0 (dernière version sans #352) | [Ouvrir](https://stackblitz.com/github/MathisPct/ngx-maplibre-gl/tree/d19d2149b14c940be1278ca41cb5379d5aa5ad2c/repro/markers-for-clusters-anchor/avant-352?file=src%2Fdemo.ts) |
+| [`apres-352`](./apres-352) | 22.3.4 (avec #352) | [Ouvrir](https://stackblitz.com/github/MathisPct/ngx-maplibre-gl/tree/d19d2149b14c940be1278ca41cb5379d5aa5ad2c/repro/markers-for-clusters-anchor/apres-352?file=src%2Fdemo.ts) |
 
 ## Ce que montre la démo
 
