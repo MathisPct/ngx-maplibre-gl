@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>MapLibre: compact attribution ignores visibility: hidden</title>
+    <style>
+      body { font-family: sans-serif; margin: 16px; }
+      #frame { width: 600px; height: 400px; outline: 1px dashed #999; }
+    </style>
+  </head>
+  <body>
+    <p>
+      The map is inside a <code>visibility: hidden</code> element:
+      nothing should be visible in the dashed box.
+    </p>
+    <div id="frame">
+      <div style="visibility: hidden">
+        <div id="map" style="width: 600px; height: 400px"></div>
+      </div>
+    </div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
