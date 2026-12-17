@@ -4,8 +4,8 @@ Two identical apps, only the `@maplibre/ngx-maplibre-gl` version differs:
 
 | Project | Version | StackBlitz |
 | --- | --- | --- |
-| [`before-352`](./before-352) | 22.2.0 (last release without #352) | `STACKBLITZ_BEFORE` |
-| [`after-352`](./after-352) | 22.3.4 (latest, with #352) | `STACKBLITZ_AFTER` |
+| [`before-352`](./before-352) | 22.2.0 (last release without #352) | [Open](https://stackblitz.com/github/MathisPct/ngx-maplibre-gl/tree/7ad2aa02a0d218b72ba6b5a45886682a7a36d164/repro/markers-for-clusters-anchor/before-352?file=src%2Fdemo.ts) |
+| [`after-352`](./after-352) | 22.3.4 (latest, with #352) | [Open](https://stackblitz.com/github/MathisPct/ngx-maplibre-gl/tree/7ad2aa02a0d218b72ba6b5a45886682a7a36d164/repro/markers-for-clusters-anchor/after-352?file=src%2Fdemo.ts) |
 
 ## What the demo shows
 
