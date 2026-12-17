@@ -1,4 +1,4 @@
-/** Événements fictifs, répartis comme sur la carte de production. */
+/** Sample events: a few clusters and a few isolated points across France. */
 const EVENTS: [title: string, lng: number, lat: number][] = [
   ['Lille', 3.06, 50.63],
   ['Paris', 2.35, 48.86],

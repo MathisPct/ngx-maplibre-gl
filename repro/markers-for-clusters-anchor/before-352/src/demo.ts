@@ -10,40 +10,40 @@ import {
 import type { LngLatLike, Map } from 'maplibre-gl';
 import { EVENTS_DATA } from './events';
 
-const VERSION = '22.3.4';
+const VERSION = '22.2.0';
 const FRANCE = { center: [2.6, 46.4] as LngLatLike, zoom: 4.6 };
 const CONFLENT = { center: [2.37, 42.59] as LngLatLike, zoom: 8 };
 
 /**
- * APRÈS la PR #352 : `markerOptions` / `clusterMarkerOptions` avec une ancre
- * différente pour les points (bottom) et les clusters (center), comme dans la
- * documentation.
+ * BEFORE #352: `markerOptions` / `clusterMarkerOptions` do not exist yet. Every
+ * marker has the default anchor (center) and the pin is moved up by half its
+ * height in CSS so that its tip sits on the point.
  */
 @Component({
   selector: 'demo-root',
   template: `
     <div class="panel">
-      <strong>ngx-maplibre-gl {{ version }} (après #352)</strong>
+      <strong>ngx-maplibre-gl {{ version }} (before #352)</strong>
       <p>
-        Pins : <code>anchor: 'bottom'</code>, clusters :
-        <code>anchor: 'center'</code>.
+        No <code>markerOptions</code>: <code>center</code> anchor everywhere,
+        pin moved up in CSS (<code>translateY(-50%)</code>).
       </p>
       <p>
-        <span class="dot"></span> position réelle de l'événement : la pointe du
-        pin et le centre d'un cluster doivent tomber dessus.
+        <span class="dot"></span> real position of the event: the tip of a pin
+        and the center of a cluster should sit on it.
       </p>
       <p class="count" [class.ko]="misplaced() > 0">
-        Marqueurs décalés : {{ misplaced() }}
+        Misplaced markers: {{ misplaced() }}
       </p>
       <div class="buttons">
         <button type="button" (click)="flyTo(conflent)">
-          Zoomer sur Villefranche-de-Conflent
+          Zoom in on Villefranche-de-Conflent
         </button>
         <button type="button" (click)="flyTo(france)">
-          Revenir sur la France
+          Back to France
         </button>
         <button type="button" (click)="toggleLoop()">
-          {{ looping() ? 'Arrêter' : 'Lancer' }} l'aller-retour
+          {{ looping() ? 'Stop' : 'Start' }} zooming in and out
         </button>
       </div>
     </div>
@@ -60,7 +60,7 @@ const CONFLENT = { center: [2.37, 42.59] as LngLatLike, zoom: 8 };
         [clusterRadius]="50"
         [clusterMaxZoom]="14"
       />
-      <!-- Référence WebGL : la vraie position de chaque événement -->
+      <!-- WebGL reference: the real position of each event -->
       <mgl-geojson-source id="truth" [data]="events" />
       <mgl-layer
         id="truth-dots"
@@ -73,11 +73,7 @@ const CONFLENT = { center: [2.37, 42.59] as LngLatLike, zoom: 8 };
           'circle-stroke-width': 2,
         }"
       />
-      <mgl-markers-for-clusters
-        source="events"
-        [markerOptions]="{ anchor: 'bottom', subpixelPositioning: false }"
-        [clusterMarkerOptions]="{ anchor: 'center' }"
-      >
+      <mgl-markers-for-clusters source="events">
         <ng-template mglClusterPoint let-feature>
           <button
             type="button"
@@ -160,6 +156,8 @@ const CONFLENT = { center: [2.37, 42.59] as LngLatLike, zoom: 8 };
       border: 0;
       background: none;
       cursor: pointer;
+      /* center anchor: move the pin up so that its tip sits on the point */
+      transform: translateY(-50%);
     }
     .pin svg {
       display: block;
@@ -201,8 +199,8 @@ export class DemoComponent {
   private map?: Map;
 
   constructor() {
-    // Vérifie régulièrement, carte immobile, que chaque marqueur HTML est
-    // bien posé sur la coordonnée de sa feature.
+    // While the map is still, check that every HTML marker sits on the
+    // coordinates of its feature.
     const timer = setInterval(() => this.measure(), 250);
     inject(DestroyRef).onDestroy(() => clearInterval(timer));
   }
@@ -235,7 +233,7 @@ export class DemoComponent {
     this.flyTo(view);
   }
 
-  /** Compte les marqueurs dont la pointe (pin) ou le centre (cluster) n'est pas sur leur coordonnée. */
+  /** Counts the markers whose tip (pin) or center (cluster) is not on their coordinates. */
   private measure() {
     const map = this.map;
     if (!map || map.isMoving()) {

@@ -1,5 +1,5 @@
 {
-  "name": "markers-for-clusters-apres-352",
+  "name": "markers-for-clusters-before-352",
   "private": true,
   "scripts": {
     "ng": "ng",
@@ -14,7 +14,7 @@
     "@angular/compiler-cli": "^22.3.0",
     "@angular/core": "^22.3.0",
     "@angular/platform-browser": "^22.3.0",
-    "@maplibre/ngx-maplibre-gl": "22.3.4",
+    "@maplibre/ngx-maplibre-gl": "22.2.0",
     "@types/geojson": "^7946.0.16",
     "maplibre-gl": "^6.21.0",
     "rxjs": "^7.8.2",
