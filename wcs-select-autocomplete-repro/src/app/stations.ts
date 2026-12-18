@@ -9,12 +9,12 @@ const STATIONS: Station[] = [
 ].map((label) => ({ value: label.toLowerCase(), label }));
 
 /**
- * Simule un appel back-end (server-mode) : renvoie les 5 premières gares
- * qui commencent par le filtre, après 300 ms.
+ * Simule un appel back-end (server-mode) : renvoie, après 300 ms, les 5 premières
+ * gares qui commencent par le filtre. Filtre vide : aucun résultat.
  */
 export function searchStations(filter: string): Promise<Station[]> {
-  const result = STATIONS
-    .filter((s) => s.label.toLowerCase().startsWith(filter.toLowerCase()))
-    .slice(0, 5);
+  const result = filter
+    ? STATIONS.filter((s) => s.label.toLowerCase().startsWith(filter.toLowerCase())).slice(0, 5)
+    : [];
   return new Promise((resolve) => setTimeout(() => resolve(result), 300));
 }

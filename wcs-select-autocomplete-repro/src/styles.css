@@ -2,3 +2,13 @@ body {
   font-family: sans-serif;
   margin: 24px;
 }
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+#event-log {
+  font-family: monospace;
+  font-size: 13px;
+}

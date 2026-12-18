@@ -1,6 +1,8 @@
 import { Component, input, signal } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { WcsAngularModule } from 'wcs-angular';
+import type { SelectFilterChangeEventDetail } from 'wcs-core';
+import { log } from './event-log';
 import { searchStations, Station } from './stations';
 
 let instanceCount = 0;
@@ -14,6 +16,7 @@ let instanceCount = 0;
   selector: 'app-search-form',
   imports: [ReactiveFormsModule, WcsAngularModule],
   template: `
+    @let selected = selectedStation();
     <p><small>Composant B – instance #{{ instanceId }}</small></p>
     <form [formGroup]="form()">
       <wcs-form-field>
@@ -23,9 +26,15 @@ let instanceCount = 0;
           placeholder="Rechercher une gare"
           [autocomplete]="true"
           [serverMode]="true"
-          (wcsFilterChange)="onFilterChange($event.detail.value, $event.detail.trigger)">
-          @for (station of options(); track station.value) {
-            <wcs-select-option [value]="station.value">{{ station.label }}</wcs-select-option>
+          (wcsFilterChange)="onFilterChange($event)">
+          <!-- L'option de la valeur sélectionnée est toujours rendue, même hors des résultats -->
+          @if (selected) {
+            <wcs-select-option [value]="selected">{{ selected.label }}</wcs-select-option>
+          }
+          @for (station of results(); track station.value) {
+            @if (station.value !== selected?.value) {
+              <wcs-select-option [value]="station">{{ station.label }}</wcs-select-option>
+            }
           }
         </wcs-select>
       </wcs-form-field>
@@ -34,21 +43,35 @@ let instanceCount = 0;
 })
 export class SearchFormComponent {
   readonly form = input.required<FormGroup>();
-  readonly options = signal<Station[]>([]);
+  readonly results = signal<Station[]>([]);
   readonly instanceId = ++instanceCount;
 
-  constructor() {
-    // Options par défaut (les 5 premiers résultats), comme le conseille la doc WCS du server-mode.
-    console.log(`[B#${this.instanceId}] création, chargement des options par défaut`);
-    this.search('');
+  selectedStation(): Station | null {
+    return this.form().value.station ?? null;
   }
 
-  onFilterChange(value: string | number | null | undefined, trigger: string): void {
-    console.log(`[B#${this.instanceId}] wcsFilterChange`, { value, trigger });
-    this.search(String(value ?? ''));
-  }
+  onFilterChange(event: CustomEvent<SelectFilterChangeEventDetail>): void {
+    const { value, trigger } = event.detail;
+    const select = event.target as HTMLElement;
+    const optionCount = select.querySelectorAll('wcs-select-option').length;
+    const focused = select.matches(':focus-within');
+    log(
+      `B#${this.instanceId} wcsFilterChange { value: "${value}", trigger: "${trigger}" }` +
+        ` — options dans le DOM : ${optionCount}, focus dans le select : ${focused ? 'oui' : 'non'}`,
+    );
 
-  private search(filter: string): void {
-    searchStations(filter).then((stations) => this.options.set(stations));
+    if (trigger !== 'input') {
+      return;
+    }
+    const query = String(value ?? '').trim();
+
+    // Comportement voulu : si l'utilisateur vide le champ, on efface la sélection.
+    const control = this.form().controls['station'];
+    if (!query && control.value) {
+      log(`B#${this.instanceId}   → filtre vide avec trigger "input" : setValue(null)`);
+      control.setValue(null);
+    }
+
+    searchStations(query).then((stations) => this.results.set(stations));
   }
 }
